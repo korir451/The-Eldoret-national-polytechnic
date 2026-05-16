@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENP Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .admin-wrap{padding:28px 0;}
+    .panel{background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:18px;padding:18px;}
+    input{padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,0.15);width:100%;max-width:420px;margin:8px 0;}
+    .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;}
+    .muted{color:var(--muted);}
+    table{width:100%;border-collapse:collapse;margin-top:12px;}
+    th,td{border-bottom:1px solid rgba(15,23,42,0.08);padding:10px;text-align:left;vertical-align:top;}
+    th{font-size:13px;color:var(--muted);}
+    .btn-danger{background:#ef4444;color:#fff;border-radius:12px;padding:10px 14px;border:0;cursor:pointer;font-weight:800;}
+    .btn-ghost2{background:#fff;color:var(--primary);border:1px solid rgba(11,77,162,0.25);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:800;}
+    pre{white-space:pre-wrap;word-break:break-word;}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <span class="brand__mark">ENP</span>
+        <span class="brand__name">Admin System</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Public Site</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div class="container">
+      <div class="panel">
+        <h2 style="margin-top:0">ENP Admin Login</h2>
+        <p class="muted" id="status"></p>
+
+        <div class="row">
+          <div style="flex:1;min-width:260px;">
+            <label class="muted" for="email">Email</label>
+            <input id="email" type="email" placeholder="admin@enp.ac.ke" />
+          </div>
+          <div style="flex:1;min-width:260px;">
+            <label class="muted" for="password">Password</label>
+            <input id="password" type="password" placeholder="admin123" />
+          </div>
+          <div>
+            <button class="btn btn--primary" style="margin-top:26px" onclick="login()">Login</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px; display:none" id="dashboard">
+        <h2 style="margin-top:0">Dashboard</h2>
+        <p class="muted" id="welcome"></p>
+
+        <div class="row">
+          <div style="flex:1;min-width:280px;">
+            <h3>Departments (starter)</h3>
+            <div class="muted">Backend CRUD routes will be added next.</div>
+            <div id="deptOutput" style="margin-top:10px"></div>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(15,23,42,0.08);margin:18px 0" />
+
+        <h3>API Status</h3>
+        <pre id="debug"></pre>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
+
